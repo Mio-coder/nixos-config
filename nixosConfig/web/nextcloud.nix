@@ -16,7 +16,7 @@
         inherit (config.services.nextcloud.package.packages.apps) richdocuments whiteboard notes;
       };
       configureRedis = true;
-      package = pkgs.nextcloud34;
+      package = pkgs.nextcloud35;
       settings.trusted_domains = ["localhost" "omen-nixos.reindeer-kettle.ts.net"];
     };
   };

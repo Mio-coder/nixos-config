@@ -21,11 +21,7 @@ in {
     default = "Mod4";
     description = "Sway modifier key";
   };
-  options.my.autolock =
-    (lib.mkEnableOption "enable display locking")
-    // {
-      default = false;
-    };
+  options.my.autolock = lib.mkEnableOption "enable display locking";
 
   config = lib.mkIf config.my.sway {
     # Wayland/Sway session via Home Manager
@@ -290,84 +286,6 @@ in {
             }
         }
       '';
-    };
-
-    # Wayland utilities used by bindings/menu
-    home.packages = with pkgs; [
-      playerctl
-      pulseaudio
-      wl-clipboard
-      grim
-      slurp
-      swaybg
-      libnotify
-    ];
-    services.swayosd.enable = true;
-    services.mako = {
-      enable = true;
-      settings.default-timeout = 5000; # ms
-    };
-    programs.tofi = {
-      enable = true;
-      settings = {
-        text-color = "#cdd6f4";
-        prompt-color = "#f38ba8";
-        selection-color = "#f9e2af";
-        background-color = "#1e1e2e";
-        outline-width = 0;
-        border-width = 0;
-        padding-left = "2%";
-        padding-top = "2%";
-      };
-    };
-    programs.wleave = {
-      enable = true;
-      settings = {
-        buttons = [
-          {
-            label = "lock";
-            action = "hyprlock";
-            text = "Lock";
-            keybind = "l";
-            icon = "${pkgs.wleave}/share/wleave/icons/lock.svg";
-          }
-          {
-            label = "hibernate";
-            action = "systemctl hibernate";
-            text = "Hibernate";
-            keybind = "h";
-            icon = "${pkgs.wleave}/share/wleave/icons/hibernate.svg";
-          }
-          {
-            label = "logout";
-            action = "swaymsg exit";
-            text = "Logout";
-            keybind = "e";
-            icon = "${pkgs.wleave}/share/wleave/icons/logout.svg";
-          }
-          {
-            label = "shutdown";
-            action = "systemctl poweroff";
-            text = "Shutdown";
-            keybind = "s";
-            icon = "${pkgs.wleave}/share/wleave/icons/shutdown.svg";
-          }
-          {
-            label = "suspend";
-            action = "systemctl suspend";
-            text = "Suspend";
-            keybind = "u";
-            icon = "${pkgs.wleave}/share/wleave/icons/suspend.svg";
-          }
-          {
-            label = "reboot";
-            action = "systemctl reboot";
-            text = "Reboot";
-            keybind = "r";
-            icon = "${pkgs.wleave}/share/wleave/icons/reboot.svg";
-          }
-        ];
-      };
     };
   };
 }
