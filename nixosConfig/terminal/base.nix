@@ -6,6 +6,7 @@
     fd
     ripgrep
     btop-cuda
+    nvtop
     jq
     file
   ];

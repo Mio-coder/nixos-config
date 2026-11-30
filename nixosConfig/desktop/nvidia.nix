@@ -59,10 +59,6 @@
       };
       nixpkgs.config.cudaSupport = true;
 
-      environment.systemPackages = with pkgs; [
-        nvtopPackages.nvidia
-      ];
-
       hardware.nvidia-container-toolkit.enable = true;
 
       # Generate the CDI file at boot, but do not block configuration switches
