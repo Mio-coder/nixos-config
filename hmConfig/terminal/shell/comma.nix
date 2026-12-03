@@ -9,9 +9,6 @@
     enableFishIntegration = false;
   };
   programs.pay-respects.enable = true;
-  # xdg.configFile."pay-respects/config.toml".text = ''
-  #   install_method = "Shell"
-  # '';
   xdg.configFile."pay-respects/config.toml".text = ''
     [package_manager]
     package_manager = ""

@@ -20,7 +20,6 @@
 
   home.packages = with pkgs; [
     # misc
-    tldr
     undollar
     man-db
     pv
