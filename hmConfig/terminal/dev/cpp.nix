@@ -6,7 +6,6 @@
   commonFlags = [
     "-xc++"
     "-std=c++23"
-    "-O3"
 
     # https://oooz.edu.pl/przewodnik/#testowanie
     # https://web.archive.org/web/20261203195240/https://oooz.edu.pl/przewodnik/
